@@ -37,3 +37,59 @@ The goal of this project is to master **backend architecture**, **database desig
 | **QA Engineer**                  | Tests all features, APIs, and endpoints to ensure reliability, performance, and security before deployment.   |
 
 ---
+
+## ⚙️ Technology Stack
+
+| Technology             | Purpose                                                                                       |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| **Django (Python)**    | Backend web framework used for building RESTful APIs and handling server-side logic.          |
+| **MySQL / PostgreSQL** | Relational database for storing users, properties, bookings, and reviews.                     |
+| **GraphQL**            | Provides efficient and flexible data queries between client and server.                       |
+| **Docker**             | Containerization tool to package and deploy the application consistently across environments. |
+| **GitHub Actions**     | Automates CI/CD pipelines for building, testing, and deploying the app.                       |
+| **Nginx / Gunicorn**   | Used as a reverse proxy and WSGI server for production deployment.                            |
+
+---
+
+## 🧩 Database Design
+
+### Key Entities
+
+#### 1. Users
+
+- `id`: Unique identifier
+- `name`: Full name
+- `email`: Unique email address
+- `password`: Hashed password
+- `role`: Host or Guest
+
+#### 2. Properties
+
+- `id`: Unique identifier
+- `title`: Property name
+- `location`: City or address
+- `price_per_night`: Cost per night
+- `host_id`: Foreign key → Users
+
+#### 3. Bookings
+
+- `id`: Unique identifier
+- `user_id`: Guest making the booking
+- `property_id`: Booked property
+- `check_in_date`: Start of booking
+- `check_out_date`: End of booking
+
+#### 4. Reviews
+
+- `id`: Unique identifier
+- `user_id`: Reviewer’s ID
+- `property_id`: Reviewed property
+- `rating`: Numerical score
+- `comment`: Feedback text
+
+#### 5. Payments
+
+- `id`: Unique identifier
+- `booking_id`: Linked booking
+- `amount`: Payment amount
+- `status`: Success / Pending / Failed
