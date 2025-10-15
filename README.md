@@ -124,3 +124,71 @@ The goal of this project is to master **backend architecture**, **database desig
 Security protects sensitive user and financial data, maintains trust, and ensures the platform’s reliability.
 
 ---
+
+## 🚀 CI/CD Pipeline
+
+### 🔄 What is CI/CD?
+
+**CI/CD** (Continuous Integration and Continuous Deployment) automates the process of integrating code, running tests, and deploying the latest version to production.
+
+This ensures:
+
+- Faster and safer releases
+- Reduced manual errors
+- Consistent testing and builds
+
+### 🧰 Tools
+
+| Tool                            | Role                                                     |
+| ------------------------------- | -------------------------------------------------------- |
+| **GitHub Actions**              | Automates testing and deployment when code is pushed.    |
+| **Docker**                      | Packages the app into containers for deployment.         |
+| **CI (Continuous Integration)** | Automatically runs tests and lint checks before merging. |
+| **CD (Continuous Deployment)**  | Automatically deploys the app to a live environment.     |
+
+---
+
+### 🧪 Example CI/CD Workflow (GitHub Actions)
+
+```yaml
+name: Django CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run migrations
+        run: |
+          python manage.py migrate
+
+      - name: Run tests
+        run: |
+          python manage.py test
+
+      - name: Build Docker image
+        run: |
+          docker build -t airbnb-clone-backend .
+
+      - name: Deploy (example)
+        if: github.ref == 'refs/heads/main'
+        run: echo "Deploying to production..."
+```
