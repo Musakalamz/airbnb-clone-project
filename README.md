@@ -93,3 +93,18 @@ The goal of this project is to master **backend architecture**, **database desig
 - `booking_id`: Linked booking
 - `amount`: Payment amount
 - `status`: Success / Pending / Failed
+
+---
+
+## 🌟 Feature Breakdown
+
+| Feature                 | Description                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------------- |
+| **User Management**     | Handles registration, authentication, and user profile management for both hosts and guests. |
+| **Property Management** | Allows hosts to create, edit, and manage property listings.                                  |
+| **Booking System**      | Enables guests to view, book, and manage reservations while preventing date overlaps.        |
+| **Payment Integration** | Simulates secure payment transactions between guests and hosts.                              |
+| **Review System**       | Lets guests provide feedback and ratings for properties they’ve booked.                      |
+| **Search & Filter**     | Allows users to find properties based on location, price, and amenities.                     |
+
+---
