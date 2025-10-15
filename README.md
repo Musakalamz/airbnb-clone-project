@@ -108,3 +108,19 @@ The goal of this project is to master **backend architecture**, **database desig
 | **Search & Filter**     | Allows users to find properties based on location, price, and amenities.                     |
 
 ---
+
+## 🔐 API Security
+
+| Security Measure                   | Purpose                                                                         |
+| ---------------------------------- | ------------------------------------------------------------------------------- |
+| **Authentication (JWT / OAuth2)**  | Ensures that only registered users can access protected endpoints.              |
+| **Authorization**                  | Restricts actions based on user roles (e.g., only hosts can manage properties). |
+| **Rate Limiting**                  | Prevents abuse by limiting the number of requests per user or IP.               |
+| **Data Validation & Sanitization** | Protects against SQL injection and XSS attacks.                                 |
+| **HTTPS & Secure Headers**         | Encrypts communication and secures HTTP requests.                               |
+| **Secure Payment Handling**        | Uses encryption and tokenization to protect transaction data.                   |
+
+💡 **Why Security Matters:**  
+Security protects sensitive user and financial data, maintains trust, and ensures the platform’s reliability.
+
+---
